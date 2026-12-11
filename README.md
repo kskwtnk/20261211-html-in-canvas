@@ -16,7 +16,7 @@ Chrome 157 以降など HTML in Canvas と WebGPU に対応したブラウザで
 
 1. [step1](http://localhost:8000/step1/)：普通の HTML を表示します。
 2. [step2](http://localhost:8000/step2/)：HTML を Canvas に取り込み、加工せず表示します。
-3. [step3](http://localhost:8000/step3/)：固定幅で縦方向にぼかします。
+3. [step3](http://localhost:8000/step3/)：固定幅で下側に軌跡を伸ばします。
 4. [step4](http://localhost:8000/step4/)：スクロール速度に応じてぼかし幅を変えます。
 5. [step5](http://localhost:8000/step5/)：速度を指数的に減衰させ、停止後のぼかしを滑らかに消します。完成版と同じ実装です。
 
