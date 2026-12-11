@@ -10,11 +10,11 @@ struct VertexOutput { @builtin(position) position: vec4f, @location(0) uv: vec2f
   return out;
 }
 @fragment fn copy(in: VertexOutput) -> @location(0) vec4f {
-  // Sample a 24-pixel vertical line, centered on the current pixel.
+  // Sample 24 pixels above the current pixel to extend the trail downward.
   let pixel = 1. / f32(textureDimensions(image).y);
   var color = vec4f(0.);
   for (var i = 0; i < 17; i++) {
-    let offset = (f32(i) / 16. - 0.5) * 24. * pixel;
+    let offset = -f32(i) / 16. * 24. * pixel;
     color += textureSampleLevel(image, imageSampler, in.uv + vec2f(0., offset), 0.);
   }
   return color / 17.;
