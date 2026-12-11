@@ -52,7 +52,7 @@ async function start() {
   function animate(now) {
     const dt = Math.min(now - lastFrame, 100);
     lastFrame = now;
-    velocity *= Math.exp(-dt / 100);
+    velocity *= Math.exp(-dt / 35);
     if (Math.abs(velocity) < 2) velocity = 0;
     canvas.requestPaint();
     frame = velocity ? requestAnimationFrame(animate) : 0;

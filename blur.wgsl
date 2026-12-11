@@ -16,7 +16,8 @@ struct VertexOutput { @builtin(position) position: vec4f, @location(0) uv: vec2f
   let pixel = 1. / f32(textureDimensions(image).y);
   var color = vec4f(0.);
   for (var i = 0; i < 17; i++) {
-    let offset = (f32(i) / 16. - 0.5) * distance * pixel;
+    // Positive scrollTop moves the content up, so its trail lies below it.
+    let offset = -f32(i) / 16. * distance * pixel;
     color += textureSampleLevel(image, imageSampler, in.uv + vec2f(0., offset), 0.);
   }
   return color / 17.;
