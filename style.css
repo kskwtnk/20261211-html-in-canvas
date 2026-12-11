@@ -1,0 +1,73 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+#stage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+canvas, #content {
+  display: block;
+  height: 100%;
+}
+
+canvas {
+  width: 100%;
+  min-width: 0;
+}
+
+#content {
+  box-sizing: border-box;
+  width: 100%;
+  overflow: auto;
+  padding: 24px;
+}
+
+.enhanced #content {
+  scrollbar-width: none;
+}
+
+.enhanced #content::-webkit-scrollbar {
+  display: none;
+}
+
+#scrollbar {
+  display: none;
+  flex: 0 0 16px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+
+.enhanced #scrollbar {
+  display: block;
+}
+
+#scrollbar-spacer {
+  width: 1px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  width: 600px;
+}
+
+.fallback canvas {
+  display: none;
+}
+
+#status {
+  position: fixed;
+  bottom: 0;
+  margin: 0;
+  padding: 8px;
+  background: white;
+}
