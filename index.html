@@ -1,16 +1,20 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>スクロール・モーションブラー</title>
+  <title>Scroll Motion Blur on Live HTML</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="demo-intro">
+    <h1>Scroll Motion Blur on Live HTML</h1>
+    <p>Scroll quickly to see the blur trail, then stop to see the text and images sharpen again.</p>
+  </header>
   <div id="stage">
     <canvas id="canvas" content="drawable">
-      <div id="content" drawable tabindex="0" role="region" aria-label="スクロール可能なページ">
-        <header><h1>スクロール・モーションブラー</h1></header>
+      <div id="content" lang="ja" drawable tabindex="0" role="region" aria-label="スクロール可能なページ">
+        <header><h2>スクロール・モーションブラー</h2></header>
         <main>
           <p>このページは、スクロールに合わせて文字や画像がどのように見えるかを確かめるためのデモです。ゆっくり読み進めたり、一気に下までスクロールしたりして、動いている間と止まっているときの違いを見比べてみてください。</p>
           <p>速くスクロールするほど、コンテンツが縦方向に流れるようにぼけます。スクロールを止めると、ぼけは徐々に消えて元の鮮明な表示に戻ります。文章の細い線とイラストの輪郭では、ぼけ方の印象も少し違って見えるはずです。</p>
@@ -34,7 +38,7 @@
     </canvas>
     <div id="scrollbar" aria-hidden="true" tabindex="-1"><div id="scrollbar-spacer"></div></div>
   </div>
-  <p id="status" role="status" hidden></p>
+  <p id="status" class="demo-status" role="status" hidden></p>
   <script type="module" src="app.js"></script>
 </body>
 </html>

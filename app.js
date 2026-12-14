@@ -15,14 +15,14 @@ function fallback(message) {
 
 async function start() {
   if (!navigator.gpu || !canvas.requestPaint || !canvas.updateElementGeometry) {
-    fallback('HTML-in-Canvas / WebGPU 非対応：通常表示');
+    fallback('This browser does not support HTML-in-Canvas and WebGPU. Showing the original content without blur.');
     return;
   }
   const adapter = await navigator.gpu.requestAdapter();
   if (!adapter) throw new Error('WebGPU adapter unavailable');
   const device = await adapter.requestDevice();
   if (!device.queue.drawElementImageToTexture) {
-    fallback('HTML-in-Canvas の WebGPU API 非対応：通常表示');
+    fallback('This browser does not support HTML-in-Canvas with WebGPU. Showing the original content without blur.');
     return;
   }
   const context = canvas.getContext('webgpu');
@@ -111,7 +111,7 @@ async function start() {
       canvas.updateElementGeometry(content, { canvasTransform: new DOMMatrix() });
     } catch (error) {
       console.error(error);
-      fallback('描画に失敗しました：通常表示');
+      fallback('The blur could not be rendered. Showing the original content without blur.');
     }
   });
   let canvasWidth = 0, canvasHeight = 0;
@@ -124,4 +124,4 @@ async function start() {
   canvas.requestPaint();
 }
 
-start().catch(error => { console.error(error); fallback('初期化に失敗しました：通常表示'); });
+start().catch(error => { console.error(error); fallback('The blur could not be initialized. Showing the original content without blur.'); });
